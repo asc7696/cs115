@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6efe4">
+<title>NEXT｜我的數位未來實驗室</title>
+<style>
+:root{
+ --paper:#f7f1e8;--card:#fffdf8;--ink:#263746;--muted:#71808a;--line:#e9dfd2;
+ --orange:#d97952;--orange2:#f2b18e;--teal:#4e9187;--teal2:#dcece6;
+ --blue:#668aa5;--blue2:#e2edf3;--yellow:#f2d58d;--red:#b85d55;--shadow:0 12px 35px rgba(66,54,39,.08);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;line-height:1.65}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+a{color:#356f79;text-decoration:none}a:hover{text-decoration:underline}
+.top{background:rgba(255,253,248,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.topin{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;letter-spacing:.08em;font-size:1.1rem}.brand span{color:var(--orange)}
+.topmeta{font-size:.82rem;color:var(--muted)}
+.layout{max-width:1180px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px}
+.side{position:sticky;top:76px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.side h3{font-size:.85rem;color:var(--muted);margin:4px 8px 10px}
+.nav{display:flex;flex-direction:column;gap:5px}.nav a{display:block;text-align:left;padding:10px 12px;border-radius:12px;color:var(--ink);font-weight:650;text-decoration:none}
+.nav a:hover,.nav a:focus{background:#f8e8dc;color:#9b4d32}
+.progressbox{margin-top:16px;padding:13px;background:#f3f0e8;border-radius:14px}
+.progressline{height:8px;background:#e2ddd3;border-radius:99px;overflow:hidden;margin:8px 0}
+.progressline span{display:block;height:100%;background:var(--teal);width:0;transition:.3s}
+main{min-width:0}.hero{background:linear-gradient(125deg,#fff7e9,#f4dfcf 58%,#dcece6);border-radius:24px;padding:34px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"✳";position:absolute;right:28px;top:-38px;font-size:190px;color:rgba(217,121,82,.13);transform:rotate(18deg)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;color:#a35b3c}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;margin:10px 0;color:#263746}
+.hero p{max-width:650px;color:#52616b}.heroactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{border:0;border-radius:999px;padding:10px 17px;background:var(--orange);color:white;font-weight:750}
+.btn.secondary{background:var(--teal);}.btn.ghost{background:white;color:var(--ink);border:1px solid var(--line)}
+.btn.small{font-size:.84rem;padding:7px 12px}
+.section{display:none;margin-top:22px}.section:target{display:block}body:not(:has(.section:target)) #home{display:block}
+.sectionhead{margin:28px 0 16px}.sectionhead .kicker{font-size:.78rem;color:var(--orange);font-weight:850;letter-spacing:.12em}
+.sectionhead h2{font-size:1.8rem;margin:2px 0}.sectionhead p{color:var(--muted);margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 5px 20px rgba(66,54,39,.04);margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:7px 0}.muted{color:var(--muted);font-size:.9rem}
+.tag{display:inline-block;border-radius:99px;padding:3px 9px;font-size:.74rem;font-weight:800;background:var(--teal2);color:#356f65;margin:2px}
+.tag.orange{background:#f8e6dc;color:#9b5437}.tag.blue{background:var(--blue2);color:#466982}.tag.yellow{background:#fbf1d8;color:#806426}
+.callout{background:#f8eadd;border-left:4px solid var(--orange);padding:13px 15px;border-radius:10px;margin:13px 0}
+.callout.teal{background:#e9f2ed;border-color:var(--teal)}.callout.blue{background:#eaf0f5;border-color:var(--blue)}
+.newsnum{font-size:2rem;font-weight:900;color:var(--red);line-height:1.2}
+ul.clean{padding-left:20px;margin:8px 0}li{margin:5px 0}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f0e9df}.task:last-child{border:0}
+.task input{margin-top:6px;accent-color:var(--teal);width:17px;height:17px}
+label{font-weight:650;font-size:.92rem}
+details{border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:#fffefa;margin:9px 0}
+summary{font-weight:750;cursor:pointer}
+textarea,input[type=text],input[type=password],select{width:100%;border:1px solid #ddd2c5;border-radius:11px;padding:11px;background:white;color:var(--ink);margin:5px 0 10px}
+textarea{min-height:90px;resize:vertical}
+label.field{display:block;margin-top:8px}
+.output{white-space:pre-wrap;background:#f3f0e8;border-radius:12px;padding:14px;font-size:.91rem;min-height:80px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{background:#f5eee4}
+.quizq{padding:13px;background:#f8f4ec;border-radius:13px;margin:12px 0}.quizq label{display:block;font-weight:500;padding:4px 0}
+.feedback{font-weight:750;margin-top:8px}.good{color:#327e68}.bad{color:#b85d55}
+.pillrow{display:flex;gap:7px;flex-wrap:wrap}.step{background:#f1eee7;border-radius:12px;padding:11px;margin:8px 0}
+.footer{margin:28px 0 50px;color:var(--muted);font-size:.82rem;text-align:center}
+.smallnote{font-size:.8rem;color:var(--muted)}
+.mobilebar{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr;margin:12px auto}.side{position:static}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side h3{display:none}.progressbox{margin-top:10px}.hero{padding:25px}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.topin{padding:10px 14px}.topmeta{display:none}.layout{padding:0 12px}.hero{padding:22px}.nav{grid-template-columns:1fr 1fr}.nav button{font-size:.82rem;padding:9px}.card{padding:15px}table{font-size:.82rem}th,td{padding:7px}}
+@media print{.top,.side,.heroactions,.btn{display:none!important}.layout{display:block;margin:0}.section{display:block!important;break-inside:avoid}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><div class="brand">NEXT<span> / </span>我的數位未來實驗室</div><div class="topmeta">畢業前的最後兩堂資訊課・學習任務版</div></div></header>
+<div class="layout">
+<aside class="side">
+ <h3>探索五大實驗室</h3>
+ <nav class="nav" id="nav">
+  <a class="active" href="#home">✦ 學習首頁</a>
+  <a href="#security">01 數位危機偵探</a>
+  <a href="#protect">02 數位防護罩</a>
+  <a href="#prompt">03 AI 指令設計所</a>
+  <a href="#create">04 AI 數位創作工坊</a>
+  <a href="#study">05 AI 學科學習中心</a>
+  <a href="#takeaway">我的畢業工具箱</a>
+ </nav>
+ <div class="progressbox"><b>我的探索進度</b><div class="progressline"><span id="progress"></span></div><div class="smallnote" id="progressText">完成 0 項任務</div><button class="btn ghost small" onclick="resetProgress()">重設進度</button></div>
+</aside>
+<main>
+<section class="section active" id="home">
+ <div class="hero">
+  <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
+  <h1>科技會改變，<br>但你的能力可以帶著走。</h1>
+  <p>歡迎來到 NEXT。這裡沒有艱深的程式考試，只有與未來生活有關的真實任務：保護自己、善用 AI、表達想法、持續學習。</p>
+  <div class="heroactions"><button class="btn" onclick="go('security')">開始數位任務 →</button><button class="btn ghost" onclick="go('takeaway')">先看看能帶走什麼</button></div>
+ </div>
+ <div class="sectionhead"><div class="kicker">YOUR LEARNING JOURNEY</div><h2>五個實驗室，五種未來能力</h2><p>建議兩堂課完成核心任務；延伸任務可在畢業後繼續探索。</p></div>
+ <div class="grid">
+  <div class="card"><span class="tag orange">01 / NOTICE</span><h3>數位危機偵探</h3><p>從台灣近期真實事件，理解個資外洩、惡意 APP、AI 網攻與精準詐騙。</p><button class="btn ghost small" onclick="go('security')">進入實驗室</button></div>
+  <div class="card"><span class="tag">02 / PROTECT</span><h3>我的數位防護罩</h3><p>檢視手機權限、密碼習慣、Google 第三方登入授權。</p><button class="btn ghost small" onclick="go('protect')">開始安全檢查</button></div>
+  <div class="card"><span class="tag blue">03 / THINK</span><h3>AI 指令設計所</h3><p>比較 AI 工具，練習把模糊需求變成有效 Prompt。</p><button class="btn ghost small" onclick="go('prompt')">設計我的 Prompt</button></div>
+  <div class="card"><span class="tag orange">04 / CREATE</span><h3>AI 數位創作工坊</h3><p>把專題、備審、個人形象與口語表達變成有說服力的作品。</p><button class="btn ghost small" onclick="go('create')">規劃我的作品</button></div>
+  <div class="card"><span class="tag yellow">05 / LEARN</span><h3>AI 學科學習中心</h3><p>讓 AI 成為國文、英文、數學、物理、歷史、公民、地科的學習教練。</p><button class="btn ghost small" onclick="go('study')">挑選我的學科</button></div>
+  <div class="card"><span class="tag">TAKE AWAY</span><h3>我的畢業工具箱</h3><p>整理自己的安全習慣、AI 指令與未來行動宣言。</p><button class="btn ghost small" onclick="go('takeaway')">整理成果</button></div>
+ </div>
+ <div class="callout"><b>課堂約定：</b>不在 AI 工具輸入身分證字號、帳密、住址、私人聯絡資料或未經同意的他人照片與聲音。AI 產出要查證，重要決定由自己負責。</div>
+</section>
+
+<section class="section" id="security">
+ <div class="sectionhead"><div class="kicker">01 / DIGITAL CASE FILES</div><h2>數位危機偵探</h2><p>新聞不是離我們很遠的故事。讀懂事件，才能知道自己可以怎麼做。</p></div>
+ <div class="card">
+  <span class="tag orange">台灣真實案例・2026/12/29</span><h3>案例 A｜MyData 個資安全事件</h3>
+  <div class="newsnum">458,986 戶</div><p>數發部於 2026 年 12 月 29 日公布，約 45 萬 8,986 戶戶籍資料可能遭不當下載或讀取。調查研判攻擊者利用 AI 工具，繞過身分驗證程式，透過系統 API 取得資料。</p>
+  <p class="smallnote">這是「可能遭不當下載或讀取」的官方說明，不應簡化成所有資料均已確認外洩。</p>
+  <ul class="clean"><li>身分驗證流程有漏洞，會造成什麼風險？</li><li>API 為什麼也需要權限控管與監控？</li><li>AI 可以協助防禦，也可能被攻擊者用來加速攻擊嗎？</li></ul>
+  <a href="https://moda.gov.tw/press/press-releases/21940" target="_blank" rel="noopener">閱讀數位發展部官方說明 ↗</a> ・ <a href="https://www.cna.com.tw/news/afe/202612290251.aspx" target="_blank" rel="noopener">中央社報導 ↗</a>
+ </div>
+ <div class="grid">
+  <div class="card"><span class="tag orange">2026/12/13</span><h3>案例 B｜不明 APP 權限與勒索</h3><p>刑事局公布案例：有人被誘導下載不明影音 APP 並開放權限，導致相簿、通訊錄等隱私資料遭掌握，進而被恐嚇勒索。</p><b>偵探問題</b><p>一款影音 APP 為什麼需要讀取通訊錄？這個權限與功能相稱嗎？</p><a href="https://www.cna.com.tw/news/asoc/202612130102.aspx" target="_blank" rel="noopener">閱讀中央社報導 ↗</a></div>
+  <div class="card"><span class="tag yellow">2026/10/20</span><h3>案例 C｜電商平台資料遭未授權存取</h3><p>91APP 電商平台資料庫遭自動化攻擊，部分資訊遭未授權擷取，主管機關啟動行政檢查。</p><b>偵探問題</b><p>我們在購物網站留下哪些資料？平台應如何限制資料存取？</p><a href="https://moda.gov.tw/ADI/news/latest-news/21118" target="_blank" rel="noopener">閱讀數位產業署公告 ↗</a></div>
+  <div class="card"><span class="tag blue">2026/11/11</span><h3>案例 D｜AI 自動化網路攻擊</h3><p>資安署提醒，AI 代理工具可能加速漏洞搜尋與攻擊，個資外洩也可能被用於精準詐騙。</p><b>偵探問題</b><p>詐騙者若知道你的購物紀錄或姓名，如何讓假客服更有說服力？</p><a href="https://moda.gov.tw/ACS/press/news/press/21422" target="_blank" rel="noopener">閱讀資安署新聞稿 ↗</a></div>
+  <div class="card"><span class="tag">2026/05/27</span><h3>案例 E｜APP 權限與資料蒐集</h3><p>數發部公布多款 APP 資安檢測結果，提醒留意剪貼簿、位置、通訊錄、麥克風等權限及資料傳輸風險。</p><b>偵探問題</b><p>「免費」的服務，可能用什麼方式取得價值？</p><a href="https://ipfs.moda.gov.tw/ACS/press/news/press/19790.html" target="_blank" rel="noopener">閱讀資安署公告 ↗</a></div>
+ </div>
+ <div class="card"><h3>任務 1｜你是資安事件調查員</h3><p>請選出最合理的防護行動。</p>
+  <div class="quizq"><b>Q1. 一款手電筒 APP 要求讀取通訊錄、麥克風及精確位置，怎麼做？</b>
+   <label><input type="radio" name="q1" value="a"> A. 全部允許，才能正常使用</label><label><input type="radio" name="q1" value="b"> B. 拒絕不必要權限，改用可信任來源的替代 APP</label><label><input type="radio" name="q1" value="c"> C. 先允許，之後再說</label><div id="f1" class="feedback"></div></div>
+  <div class="quizq"><b>Q2. 收到「帳戶異常，立即點擊連結」簡訊，正確作法？</b>
+   <label><input type="radio" name="q2" value="a"> A. 點連結登入確認</label><label><input type="radio" name="q2" value="b"> B. 回覆簡訊詢問</label><label><input type="radio" name="q2" value="c"> C. 不點連結，自己開啟官方 APP 或網站查證</label><div id="f2" class="feedback"></div></div>
+  <div class="quizq"><b>Q3. AI 生成的名人影片看起來很真，代表內容是真的嗎？</b>
+   <label><input type="radio" name="q3" value="a"> A. 不代表，應查找原始來源並交叉查證</label><label><input type="radio" name="q3" value="b"> B. 是，影片比文字可靠</label><label><input type="radio" name="q3" value="c"> C. 只要很多人轉傳就是真的</label><div id="f3" class="feedback"></div></div>
+  <button class="btn" onclick="checkQuiz()">檢查答案</button><span id="quizScore" class="feedback"></span>
+ </div>
+ <div class="callout teal"><b>帶走的原則：</b>停、查、證。先停下來，不點不明連結；透過官方管道查證；必要時向 165 反詐騙專線或相關單位求助。</div>
+ <label class="task"><input type="checkbox" data-task>我完成了至少兩則台灣資安新聞的閱讀與思考。</label>
+</section>
+
+<section class="section" id="protect">
+ <div class="sectionhead"><div class="kicker">02 / PERSONAL SECURITY CHECKUP</div><h2>我的數位防護罩</h2><p>今天就花幾分鐘，檢查你每天使用的手機與帳號。</p></div>
+ <div class="callout"><b>重要：</b>本網站不會讀取你的手機設定、不會連線檢查帳號，也不會儲存你的真實密碼。請依照手機畫面自行檢查；密碼測試只能使用虛構測試字串。</div>
+ <div class="card"><h3>任務 A｜手機與 APP 權限健檢</h3><div class="grid">
+  <div><span class="tag blue">iPhone / iOS</span><div class="step">設定 → 隱私權與安全性 → 逐項檢查：定位服務、聯絡人、照片、麥克風、相機、藍牙、追蹤。</div><div class="step">設定 → 一般 → VPN 與裝置管理：確認沒有不明描述檔或管理設定。</div><div class="step">設定 → 隱私權與安全性 → App 隱私權報告（若已啟用）：觀察 APP 存取感測器與網路活動。</div></div>
+  <div><span class="tag">Android</span><div class="step">設定 → 安全性與隱私權／隱私權 → 權限管理員：檢查相機、麥克風、位置、聯絡人、照片與影片。</div><div class="step">設定 → 應用程式 → 特殊應用程式存取權：檢查無障礙服務、通知存取、安裝未知應用程式。</div><div class="step">不同品牌選單名稱略有差異，可在設定搜尋「權限管理員」。</div></div>
+ </div>
+ <p><b>檢查原則：</b>只在使用 APP 時允許、僅允許這一次，或拒絕不必要權限。權限是否合理，要看 APP 的實際功能。</p>
+ <div id="permList">
+  <label class="task"><input type="checkbox" data-task>我檢查了相機與麥克風權限。</label>
+  <label class="task"><input type="checkbox" data-task>我檢查了定位權限，非必要 APP 不使用永遠允許。</label>
+  <label class="task"><input type="checkbox" data-task>我檢查了照片、聯絡人與行事曆權限。</label>
+  <label class="task"><input type="checkbox" data-task>我移除或關閉不再使用 APP 的不必要權限。</label>
+  <label class="task"><input type="checkbox" data-task>我確認沒有不明描述檔、無障礙服務或未知來源安裝權限。</label>
+ </div>
+ </div>
+ <div class="card"><h3>任務 B｜密碼安全性實驗室</h3><p>不要輸入任何正在使用的真實密碼。請自行創造一組虛構測試密碼，觀察密碼長度與複雜度。</p>
+  <label class="field">虛構測試密碼</label><input id="pw" type="password" placeholder="例如：只為這次測試創造，不可使用真實密碼" autocomplete="off">
+  <div class="pillrow"><button class="btn ghost small" onclick="togglePw()">顯示 / 隱藏</button><button class="btn ghost small" onclick="clearPw()">清除</button></div>
+  <div class="progressline"><span id="pwbar"></span></div><b id="pwlabel">尚未測試</b><p id="pwfeedback" class="smallnote">此測試只在目前瀏覽器頁面即時計算，不會上傳或寫入學習進度。</p>
+  <ul class="clean"><li>優先使用長且獨特的密碼或密碼管理器產生的密碼。</li><li>不同網站不要重複使用同一組密碼。</li><li>重要帳號開啟雙重驗證（2FA）或通行密鑰（Passkey）。</li><li>不要把驗證碼交給任何人。</li></ul>
+ </div>
+ <div class="card"><h3>任務 C｜Google 單一登入：你授權了什麼？</h3><p>「使用 Google 帳戶登入」很方便，但登入授權不等於可以不看內容全部同意。</p>
+  <div class="step"><b>實作步驟</b><ol><li>自行開啟 <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Google 帳戶第三方連線管理</a>。</li><li>查看「使用 Google 帳戶登入」及已授權的第三方應用程式。</li><li>點選不熟悉或已不用的服務，檢查它能存取哪些資料。</li><li>對不再使用或不信任的服務，考慮移除連線／撤銷存取權。</li><li>再到 <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener">Google 安全性檢查</a>檢查帳戶安全建議。</li></ol></div>
+  <div class="callout blue"><b>分清楚兩件事：</b>「使用 Google 登入」通常是身分驗證；「允許存取 Google 雲端硬碟、Gmail、日曆等資料」則是額外資料授權。要看清楚每項權限與用途。</div>
+  <label class="task"><input type="checkbox" data-task>我查看了 Google 第三方連線清單。</label><label class="task"><input type="checkbox" data-task>我辨識了至少一個不再需要或不熟悉的授權。</label><label class="task"><input type="checkbox" data-task>我知道如何撤銷不需要的第三方存取權。</label>
+ </div>
+ <div class="card"><h3>任務 D｜帳號安全加強</h3>
+  <label class="task"><input type="checkbox" data-task>我的主要電子郵件帳號已設定復原方式。</label>
+  <label class="task"><input type="checkbox" data-task>重要帳號已啟用 2FA 或 Passkey。</label>
+  <label class="task"><input type="checkbox" data-task>我知道如何查看登入裝置並登出不認識的裝置。</label>
+  <label class="task"><input type="checkbox" data-task>我知道遇到可疑交易或詐騙時要透過官方管道處理。</label>
+ </div>
+</section>
+
+<section class="section" id="prompt">
+ <div class="sectionhead"><div class="kicker">03 / PROMPT DESIGN STUDIO</div><h2>AI 指令設計所</h2><p>好的 Prompt 不是咒語，而是把任務、背景、限制與成果格式交代清楚。</p></div>
+ <div class="card"><h3>AI 工具怎麼選？</h3><p class="muted">以下是常見用途比較，不代表唯一排名。各工具功能、免費額度、地區與校園帳號政策會變動，使用前請確認最新方案及資料政策。</p>
+ <div style="overflow-x:auto"><table><thead><tr><th>工具</th><th>擅長任務</th><th>適合學生怎麼用</th><th>使用提醒</th></tr></thead><tbody>
+ <tr><td><b>ChatGPT</b></td><td>對話推理、文字與多模態協作、語音互動、資料整理</td><td>學習教練、專題企劃、模擬面試、口語練習</td><td>重要資料要查證；依方案確認可用功能</td></tr>
+ <tr><td><b>Gemini</b></td><td>多模態理解、Google 生態系整合</td><td>整理文件、圖片理解、Google 工作流程</td><td>注意帳號類型、Workspace 管理政策與資料設定</td></tr>
+ <tr><td><b>Claude</b></td><td>長文閱讀、寫作整理、論證與程式協作</td><td>備審文字修訂、長篇資料分析、反方檢視</td><td>核對引用與事實，避免整篇代寫</td></tr>
+ <tr><td><b>NotebookLM</b></td><td>以提供的來源文件為基礎問答與整理</td><td>課堂講義、研究資料、文獻摘要、複習題</td><td>先確認來源品質；不代表來源本身正確</td></tr>
+ <tr><td><b>Canva</b></td><td>視覺設計、簡報、海報與多媒體編排</td><td>專題成果展、履歷視覺化、影音簡報</td><td>確認素材授權、AI 生成內容標示與校園帳號規範</td></tr>
+ <tr><td><b>CapCut</b></td><td>影片剪輯、字幕、配音與影音包裝</td><td>成果影片、口語簡報、短影音敘事</td><td>留意雲端上傳、肖像權與聲音使用同意</td></tr>
+ <tr><td><b>HeyGen 等數位人平台</b></td><td>虛擬人物、數位分身與口播影片</td><td>本人授權的虛擬講者、專題導覽</td><td>使用本人素材並清楚標示 AI 合成；確認資料保存政策</td></tr>
+ </tbody></table></div></div>
+ <div class="card"><h3>Prompt 五要素</h3><div class="grid">
+  <div class="step"><b>① 角色</b><br>你希望 AI 扮演誰？</div><div class="step"><b>② 背景</b><br>目前情境與已知資料？</div><div class="step"><b>③ 任務</b><br>要 AI 完成什麼？</div><div class="step"><b>④ 限制</b><br>對象、語氣、篇幅、不能做什麼？</div><div class="step"><b>⑤ 輸出</b><br>表格、腳本、簡報大綱或逐步教學？</div>
+ </div></div>
+ <div class="card"><h3>互動任務｜組裝你的 Prompt</h3>
+  <label class="field">選擇任務</label><select id="promptType"><option value="project">整理多媒體專題成果</option><option value="interview">大學備審與教授模擬面試</option><option value="speech">口語表達與影音簡報教練</option><option value="avatar">本人數位分身介紹作品</option><option value="subject">學科學習教練</option></select>
+  <label class="field">你的背景／素材（請勿貼入個資）</label><textarea id="pBackground" placeholder="例如：我做了一個以感測器監測植物土壤濕度的專題，有照片、測試數據與一段 30 秒操作影片。"></textarea>
+  <label class="field">希望達成的目標</label><input id="pGoal" type="text" placeholder="例如：做出 3 分鐘成果發表，讓教授理解問題、方法與成果">
+  <label class="field">限制與偏好</label><input id="pLimit" type="text" placeholder="例如：高中生語氣、繁體中文、真實不誇大、3 分鐘">
+  <button class="btn" onclick="buildPrompt()">產生我的 Prompt</button> <button class="btn ghost" onclick="copyOutput('promptOutput')">複製指令</button>
+  <div class="output" id="promptOutput">完成上方欄位後，按「產生我的 Prompt」。</div>
+ </div>
+ <div class="callout teal"><b>有效的進階技巧：</b>先讓 AI 問你問題補足資訊，再要求它提出初稿；接著請它自我檢查、列出不確定處，最後由你查證與修改。不要只說「幫我做得更好」。</div>
+</section>
+
+<section class="section" id="create">
+ <div class="sectionhead"><div class="kicker">04 / MULTIMODAL CREATION LAB</div><h2>AI 數位創作工坊</h2><p>把文字、照片、影音、聲音與自己的表達能力，轉化成有說服力的學習成果。</p></div>
+ <div class="card"><span class="tag orange">任務 1</span><h3>我的多媒體專題成果展</h3><p>學生可提供自己有權使用的文字、照片、影片、圖表、錄音或測試數據，請 AI 協助規劃多元呈現方式。</p>
+  <div class="grid"><div class="step"><b>資料輸入</b><br>專題動機、研究紀錄、照片、實驗影片、程式畫面、數據。</div><div class="step"><b>AI 協助</b><br>分類素材、找出故事主線、生成腳本、字幕草稿、旁白與展示架構。</div><div class="step"><b>成果形式</b><br>互動網頁、資訊圖表、短片、電子書、Podcast、簡報、展覽導覽。</div><div class="step"><b>學生把關</b><br>確認事實、數據、圖片授權、個資與 AI 生成標示。</div></div>
+  <details><summary>可直接使用的專題成果 Prompt</summary><div class="output">你是資深學習成果策展人與多媒體導演。請協助我把高中專題資料轉化成有故事、有證據、有視覺層次的成果展。
+
+我會提供文字、照片、影片、數據或錄音。請先：
+1. 整理素材清單，標示每項素材能證明什麼。
+2. 找出專題的核心問題、動機、方法、成果、限制與反思。
+3. 提出至少三種不同呈現形式（例如互動網頁、3分鐘影片、圖文電子書、展覽簡報）。
+4. 為每種形式規劃受眾、敘事架構、素材安排與製作步驟。
+5. 提供旁白、字幕或簡報大綱初稿。
+6. 不可捏造數據、成果或經歷；資訊不足時請先提問。
+7. 列出需要我查證的內容、素材授權與個資風險。
+
+我的專題資料如下：
+【在此提供已去識別化資料】</div></details>
+ </div>
+ <div class="card"><span class="tag orange">任務 2</span><h3>大學備審履歷 × 教授模擬面試</h3><p>讓 AI 幫你整理真實經歷、找出亮點與不足，練習清楚回答，而不是替你編造一個完美人設。</p>
+  <ol class="clean"><li>提供去識別化的學習歷程、專題、社團、競賽與反思。</li><li>請 AI 找出能力證據與經歷之間的連結。</li><li>針對申請校系，分析課程特色與可能重視的能力。</li><li>模擬教授逐題提問，學生先回答，再接受追問與回饋。</li><li>將回答錄音，檢查是否具體、有邏輯、有反思。</li></ol>
+  <details><summary>備審與面試 Prompt</summary><div class="output">你是一位大學教授與升學面試教練。請根據我提供的「真實、去識別化」學習歷程，協助我準備申請【校系名稱】。
+
+第一階段：請先分析校系可能重視的能力，並把我的經歷整理成「經歷—我的行動—具體證據—學到什麼—與校系連結」。
+第二階段：協助我寫一份 60 秒自我介紹，語氣自然、具體，不誇大、不虛構。
+第三階段：扮演教授進行模擬面試，一次只問一題，依我的回答繼續追問。
+第四階段：每題回答後，從內容具體度、邏輯、反思、表達四面向給回饋，並提供改善方向。
+第五階段：提出可能被追問的弱點或矛盾，協助我誠實準備。
+
+請先問我還缺少哪些資料，不要自行編造經歷。</div></details>
+ </div>
+ <div class="card"><span class="tag orange">任務 3</span><h3>我的臉、聲音與表情：口語表達教練</h3><p>使用本人同意的錄影或錄音，練習眼神、語速、停頓、音量、表情與肢體動作。AI 可協助轉錄、分析講稿結構、提供練習建議；部分工具可協助生成字幕、配音或影片版本。</p>
+  <div class="callout blue"><b>重要界線：</b>先以本機錄影練習或只上傳必要片段。若使用雲端 AI，先確認平台的資料保存、訓練使用及刪除政策。不要上傳同學或他人的臉與聲音，除非取得明確同意。</div>
+  <details><summary>口語表達與影音簡報教練 Prompt</summary><div class="output">你是專業簡報教練。請協助我改善一段【主題】的【時間】口頭報告。
+
+我會提供講稿或本人錄製且同意使用的影音。請依序：
+1. 檢查開場是否吸引人、論點是否清楚、結尾是否有記憶點。
+2. 依文字稿標示適合停頓、重音、語速變化的位置。
+3. 提醒我鏡頭眼神、站姿、手勢與表情可以如何改善；若無法從素材可靠判斷，請明確說明。
+4. 提供更自然的口語版本，但保留我的個人語氣。
+5. 設計三輪練習：清楚度、感染力、時間控制。
+6. 最後提出影音簡報的畫面、字幕、B-roll、轉場與背景音樂建議。
+請給我可執行的回饋，不要評論外貌或做不必要的容貌評價。</div></details>
+ </div>
+ <div class="card"><span class="tag orange">任務 4</span><h3>設計自己的 AI 虛擬人物</h3><p>以自己的臉、聲音與動作表情，在取得本人明確同意、了解平台政策的前提下，建立介紹自己或專題的數位分身。</p>
+  <div class="step"><b>製作流程</b><ol><li>先寫好 30–60 秒自我介紹或專題講稿。</li><li>在安靜、光線充足處錄製本人影像與聲音。</li><li>選擇有清楚肖像／聲音授權與刪除機制的平台。</li><li>建立虛擬人物，調整服裝、背景、語言與口吻。</li><li>生成影片後逐句檢查發音、嘴型、事實與形象。</li><li>公開展示時清楚標示「AI 數位分身／合成影音」。</ol></div>
+  <div class="callout"><b>倫理提醒：</b>只建立自己的分身，不冒充他人；不可用同學、老師、名人或家人的素材製作未經同意的仿真影片。不要把聲紋、臉部影像等生物特徵資料交給來路不明的平台。</div>
+  <details><summary>虛擬人物介紹影片 Prompt</summary><div class="output">請協助我製作一支由「我本人授權的 AI 數位分身」介紹的影片。
+
+影片目的：【介紹自己／介紹專題】
+觀眾：【大學教授／同學／評審】
+長度：【60–90 秒】
+語氣：【真誠、自然、有自信】
+內容順序：
+1. 我是誰（不透露敏感個資）
+2. 我關心的問題或主題
+3. 我做過的專題與具體貢獻
+4. 遇到的困難與學到的事
+5. 未來想繼續探索的方向
+
+請先產出自然口語講稿、分鏡與畫面建議。不得虛構成就。影片須清楚揭露為 AI 數位分身，並保留本人審閱與修改權。</div></details>
+ </div>
+ <div class="card"><h3>成果創作檢核表</h3>
+  <label class="task"><input type="checkbox" data-task>我確認照片、影音、文字是自己製作或有權使用。</label>
+  <label class="task"><input type="checkbox" data-task>我已移除學號、電話、地址、證件等個資。</label>
+  <label class="task"><input type="checkbox" data-task>我知道上傳雲端 AI 前要看資料政策。</label>
+  <label class="task"><input type="checkbox" data-task>我會檢查 AI 生成的內容，不讓它捏造經歷或成果。</label>
+  <label class="task"><input type="checkbox" data-task>若使用數位分身，我會標示 AI 合成並取得本人同意。</label>
+ </div>
+</section>
+
+<section class="section" id="study">
+ <div class="sectionhead"><div class="kicker">05 / AI LEARNING COACH</div><h2>AI 學科學習中心</h2><p>不要只叫 AI 給答案。讓它診斷你的理解、引導你思考、陪你練習。</p></div>
+ <div class="callout teal"><b>最有效的學習流程：</b>先說明自己怎麼想 → 請 AI 找出卡住的地方 → 用提示引導而非直接公布答案 → 自己完成類題 → 請 AI 檢查與反思。</div>
+ <div class="card"><h3>選擇學科，取得專屬學習 Prompt</h3><label class="field">學科</label><select id="subject" onchange="showSubject()"><option value="chinese">高中國文</option><option value="english">高中英文</option><option value="math">高中數學</option><option value="physics">高中物理</option><option value="history">高中歷史</option><option value="civics">高中公民</option><option value="earth">高中地球科學</option></select>
+  <div id="subjectContent" class="output"></div><button class="btn" onclick="copyOutput('subjectContent')">複製學習 Prompt</button>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>國文｜讀懂文本與表達觀點</h3><ul class="clean"><li>白話翻譯與文言文句讀。</li><li>分析修辭、敘事觀點、人物動機。</li><li>比較不同文本的觀點與時代背景。</li><li>作文先列論點、證據與反例，再自行寫作。</li></ul></div>
+  <div class="card"><h3>英文｜把 AI 當語言教練</h3><ul class="clean"><li>依程度進行角色扮演與口說。</li><li>指出文法錯誤並解釋原因。</li><li>同一內容改寫成不同語氣與程度。</li><li>建立單字情境、間隔複習與聽力問題。</li></ul></div>
+  <div class="card"><h3>數學｜重視解題思路</h3><ul class="clean"><li>把題目拆成已知、未知與條件。</li><li>要求逐步提示，不直接給答案。</li><li>用圖像、表格或生活例子解釋抽象概念。</li><li>產生同觀念變化題並檢查錯誤。</li></ul></div>
+  <div class="card"><h3>物理｜建立現象與模型連結</h3><ul class="clean"><li>用生活情境理解力學、電磁、波動。</li><li>畫受力圖、整理變數與單位。</li><li>檢查公式適用條件與量綱。</li><li>比較理想模型與真實世界差異。</li></ul></div>
+  <div class="card"><h3>歷史｜建立時間與因果脈絡</h3><ul class="clean"><li>建立時間軸與事件關聯。</li><li>比較不同史料的立場與目的。</li><li>區分史實、推論與後見之明。</li><li>練習以多重因素解釋歷史變遷。</li></ul></div>
+  <div class="card"><h3>公民｜理解制度與公共議題</h3><ul class="clean"><li>用生活案例理解法律、政治與經濟。</li><li>比較不同政策方案的利弊。</li><li>辨認論點、證據、價值判斷。</li><li>引用可信資料，避免把意見當事實。</li></ul></div>
+  <div class="card"><h3>地球科學｜從資料理解地球</h3><ul class="clean"><li>解讀天氣圖、地質圖與氣候資料。</li><li>用模型解釋板塊、洋流與天文現象。</li><li>分析圖表中的趨勢、變因與不確定性。</li><li>連結台灣地震、颱風與地形案例。</li></ul></div>
+ </div>
+ <div class="card"><h3>學習者的 AI 使用守則</h3><ol class="clean"><li>先自己想過，再請 AI 幫忙。</li><li>要求解釋推理過程與資料來源，不只要答案。</li><li>遇到數學計算、歷史日期、科學數據，要用課本或可信資料核對。</li><li>請 AI 出類題，測試自己是否真的學會。</li><li>作業與報告依教師規範揭露 AI 協助程度。</li></ol></div>
+</section>
+
+<section class="section" id="takeaway">
+ <div class="sectionhead"><div class="kicker">MY DIGITAL TOOLKIT</div><h2>我的畢業數位工具箱</h2><p>把今天學到的能力整理起來，讓它成為畢業後仍可使用的個人指南。</p></div>
+ <div class="card"><h3>我的數位未來宣言</h3>
+  <label class="field">未來，我希望善用 AI 幫助自己……</label><textarea id="pledge1" placeholder="例如：學習新知、探索職涯、把想法做成作品。"></textarea>
+  <label class="field">面對網路資訊與數位風險，我會……</label><textarea id="pledge2" placeholder="例如：先查證來源、不亂點連結、保護帳號權限。"></textarea>
+  <label class="field">即使科技不斷進步，我仍會珍惜……</label><textarea id="pledge3" placeholder="例如：獨立思考、同理心、真誠與創造力。"></textarea>
+  <button class="btn" onclick="savePledge()">保存宣言</button> <button class="btn ghost" onclick="window.print()">列印／存成 PDF</button><div id="pledgeStatus" class="smallnote"></div>
+ </div>
+ <div class="card"><h3>畢業前最後檢查</h3>
+  <label class="task"><input type="checkbox" data-task>我知道如何判斷可疑訊息與 AI 假影音。</label>
+  <label class="task"><input type="checkbox" data-task>我會檢查手機 APP 權限與第三方帳號授權。</label>
+  <label class="task"><input type="checkbox" data-task>我知道如何建立獨特密碼並啟用雙重驗證。</label>
+  <label class="task"><input type="checkbox" data-task>我能寫出包含角色、背景、任務、限制、輸出的 Prompt。</label>
+  <label class="task"><input type="checkbox" data-task>我知道如何用 AI 協助學習、專題與表達，同時查證內容。</label>
+  <label class="task"><input type="checkbox" data-task>我理解肖像、聲音、個資與 AI 數位分身的使用界線。</label>
+ </div>
+ <div class="callout"><h3>給未來的你</h3><h2 style="color:#b76543">科技會一直改變，<br>但請不要停止學習。</h2><p>善用工具，解決問題；保持好奇，獨立思考；保有溫度，做有價值的事。</p><b>願你不只是科技的使用者，更是未來的創造者。</b></div>
+</section>
+<div class="footer">NEXT｜我的數位未來實驗室<br>學習資料與任務進度儲存在目前瀏覽器（localStorage）；清除瀏覽資料或更換裝置可能遺失。請勿輸入敏感個資。</div>
+</main>
+</div>
+<script>
+const pages=[...document.querySelectorAll('.section')];
+function go(id){location.hash=id;window.scrollTo({top:0,behavior:'smooth'});}
+const taskKey='nextLabTasksV1';
+function loadTasks(){let saved={};try{saved=JSON.parse(localStorage.getItem(taskKey)||'{}')}catch(e){}document.querySelectorAll('[data-task]').forEach((el,i)=>{el.checked=!!saved[i];el.addEventListener('change',saveTasks)});updateProgress()}
+function saveTasks(){let s={};document.querySelectorAll('[data-task]').forEach((el,i)=>{if(el.checked)s[i]=true});localStorage.setItem(taskKey,JSON.stringify(s));updateProgress()}
+function updateProgress(){let all=[...document.querySelectorAll('[data-task]')],n=all.filter(x=>x.checked).length;document.getElementById('progress').style.width=(all.length?n/all.length*100:0)+'%';document.getElementById('progressText').textContent=`完成 ${n} / ${all.length} 項任務`}
+function resetProgress(){if(confirm('確定清除所有任務勾選進度？')){localStorage.removeItem(taskKey);document.querySelectorAll('[data-task]').forEach(x=>x.checked=false);updateProgress()}}
+function checkQuiz(){let ans={q1:'b',q2:'c',q3:'a'},n=0;Object.keys(ans).forEach((q,i)=>{let v=document.querySelector(`input[name="${q}"]:checked`);let f=document.getElementById('f'+(i+1));if(v&&v.value===ans[q]){n++;f.textContent='答對了！';f.className='feedback good'}else{f.textContent='再想一想，回到案例中的防護原則。';f.className='feedback bad'}});document.getElementById('quizScore').textContent=`　答對 ${n}/3 題`}
+function togglePw(){let x=document.getElementById('pw');x.type=x.type==='password'?'text':'password'}
+function clearPw(){document.getElementById('pw').value='';ratePw()}
+function ratePw(){let p=document.getElementById('pw').value,score=0; if(p.length>=14)score+=2;else if(p.length>=10)score++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))score++;if(/[0-9]/.test(p))score++;if(/[^A-Za-z0-9]/.test(p))score++;let labels=['尚未測試','偏弱','普通','尚可','良好','較強'];document.getElementById('pwbar').style.width=(score/6*100)+'%';document.getElementById('pwlabel').textContent=p?labels[Math.min(score,5)]:'尚未測試';document.getElementById('pwfeedback').textContent=p?'僅依長度與字元組合做簡易示範，不會判斷是否曾外洩、是否被猜中或是否重複使用。真實密碼請勿輸入此欄。':'此測試只在目前瀏覽器頁面即時計算，不會上傳或寫入學習進度。'}
+document.getElementById('pw').addEventListener('input',ratePw);
+function copyOutput(id){let t=document.getElementById(id).innerText||document.getElementById(id).value;navigator.clipboard?.writeText(t).then(()=>alert('已複製')).catch(()=>alert('無法自動複製，請手動選取文字複製。'))}
+const promptPresets={
+project:'請擔任多媒體專題策展人。協助我將文字、照片、影音與數據整理成有敘事脈絡的成果展。先盤點素材，再提出互動網頁、短片、電子書或簡報等方案，並產出腳本與製作步驟。不得捏造資料，請標示待查證內容。',
+interview:'請擔任大學教授與面試教練。根據我提供的真實、去識別化備審資料，整理經歷、行動、證據、反思與校系連結，產出60秒自我介紹。接著一次問我一題，模擬教授追問，並針對內容、邏輯、反思與表達給建議。不可虛構經歷。',
+speech:'請擔任口語表達與影音簡報教練。根據我的講稿或本人授權的錄音錄影，檢查開場、論點、結尾、語速、停頓與重音，提供可練習的修改建議，並規劃字幕、畫面、B-roll與時間節奏。不要評論外貌。',
+avatar:'請協助我規劃一支由本人授權的AI數位分身介紹影片。先產出真實、不誇大的口語講稿與分鏡，內容包括自我介紹、專題問題、我的貢獻、困難與反思、未來方向。請提醒我標示AI合成，並檢查肖像、聲音授權與平台資料政策。',
+subject:'請擔任我的學科學習教練。先問我目前程度、學習目標與卡住的地方。不要直接給答案，先用提示引導我思考；再用生活例子、圖表或步驟解釋概念，出一題類題讓我作答，最後分析錯誤並安排複習。若不確定，請明確說明並提供可查證方向。'
+};
+function buildPrompt(){let type=document.getElementById('promptType').value,b=document.getElementById('pBackground').value,g=document.getElementById('pGoal').value,l=document.getElementById('pLimit').value;let t=`${promptPresets[type]}\n\n【我的背景與素材】\n${b||'（請先向我提問補足背景）'}\n\n【希望達成的目標】\n${g||'請先協助我釐清目標'}\n\n【限制與偏好】\n${l||'繁體中文、具體、符合高中生情境'}\n\n請先列出你還需要確認的問題，再開始執行。`;document.getElementById('promptOutput').textContent=t}
+const subjects={
+chinese:'你是高中國文學習教練。請協助我讀懂以下文本：先用白話說明段落意思，再解釋重要字詞、修辭、敘事觀點與作者主旨。請提出兩種可能解讀及文本證據，最後出三題由淺入深的理解題。作文請先協助我建立論點與證據，不要直接代寫。請依課本版本與文本內容作答，無法確認處請標示。',
+english:'你是我的英文口說與閱讀教練。請依我的程度與目標設計練習。對話時一次問一題，等我回答後再修正文法、用字與自然度，說明錯誤原因並給更自然版本。閱讀時先讓我猜意思，再解釋關鍵字、句構與段落主旨。請用英文練習、必要時以繁體中文解釋。',
+math:'你是高中數學解題教練。面對題目，先整理已知、未知、條件與可能觀念，不要直接公布完整答案。每次給一個提示，等我嘗試後再繼續。完成後檢查每一步推理、定義域、符號與計算，並出一題改變條件的類題，測試我是否真的理解。',
+physics:'你是高中物理教練。請先用生活現象解釋題目涉及的概念，再列出已知量、未知量、單位與模型假設。必要時描述受力圖或示意圖，說明公式適用條件，逐步引導我推導，不要只代公式。最後檢查量綱、方向與答案合理性。',
+history:'你是歷史思辨教練。請協助我建立事件時間軸，區分背景、原因、經過、結果與長期影響。比較不同史料的作者、年代、立場與目的，清楚標示史實、推論與爭議。請提出不同觀點及其證據，不要把單一敘事當成全部歷史。',
+civics:'你是公民與社會學習教練。請用台灣生活案例解釋相關制度、法律、政治或經濟概念，區分法律規定、政策選擇與價值判斷。針對議題整理不同立場、利弊、利害關係人與證據，提供可查證的官方資料方向；不要把個人意見說成法律結論。',
+earth:'你是地球科學教練。請用圖像化描述與生活案例解釋地震、板塊、天氣、氣候、海洋或天文現象。帶我讀懂圖表與資料，指出變因、單位、趨勢與不確定性。請連結台灣的地震、颱風、地形或海洋案例，並出題檢查理解。'
+};
+function showSubject(){document.getElementById('subjectContent').textContent=subjects[document.getElementById('subject').value]}
+function savePledge(){let v=['pledge1','pledge2','pledge3'].map(id=>document.getElementById(id).value);try{localStorage.setItem('nextLabPledge',JSON.stringify(v));document.getElementById('pledgeStatus').textContent='已儲存在這台裝置的瀏覽器中。可使用「列印／存成 PDF」保存一份。'}catch(e){document.getElementById('pledgeStatus').textContent='瀏覽器未允許儲存，請直接列印或複製內容。'}}
+function loadPledge(){try{let v=JSON.parse(localStorage.getItem('nextLabPledge')||'[]');['pledge1','pledge2','pledge3'].forEach((id,i)=>document.getElementById(id).value=v[i]||'')}catch(e){}}
+loadTasks();showSubject();loadPledge();
+</script>
+</body></html>
